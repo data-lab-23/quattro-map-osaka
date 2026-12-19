@@ -21,7 +21,7 @@ export const ogImagePath = "/images/quattro-formaggi-hero.png";
 
 export const absoluteUrl = (path = "") => {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${siteUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
+  return `${siteUrl}${normalizedPath}`;
 };
 
 export type PageMetadataInput = {

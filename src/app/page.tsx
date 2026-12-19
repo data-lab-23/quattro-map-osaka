@@ -132,6 +132,9 @@ export default function Home() {
               <a className="primary-button" href="#shops">
                 近くのお店を探す
               </a>
+              <Link className="secondary-button" href="/osaka/kita">
+                梅田・大阪駅周辺で探す
+              </Link>
               <a className="secondary-button" href="#popular-guides">
                 人気エリア・条件から探す ↓
               </a>

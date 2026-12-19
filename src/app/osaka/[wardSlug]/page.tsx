@@ -78,7 +78,9 @@ export default async function WardPage({ params }: Props) {
         <br />
         クアトロフォルマッジを探す
       </h1>
-      <p className="lead">{ward.summary}</p>
+      <p className="lead">{ward.slug === "kita"
+        ? "梅田・大阪駅周辺でクアトロフォルマッジを探すなら、東梅田駅から徒歩2分のTavernetta Salvatore 梅田へ。大阪駅からは徒歩約10分です。夜はハチミツ付きの4種チーズピザを注文できます。昼のブッフェは当日の品ぞろえをお店にご確認ください。"
+        : ward.summary}</p>
       <div className="stats">
         <div>
           <strong>{list.length}</strong>
@@ -89,12 +91,24 @@ export default async function WardPage({ params }: Props) {
           <span>確認済み</span>
         </div>
       </div>
+      {verified > 0 && (
+        <section>
+          <h2>4種チーズのピザを確認できた店</h2>
+          <div className="shop-grid ward-grid">
+            {list.slice(0, verified).map((shop) => <ShopCard key={shop.id} shop={shop} />)}
+          </div>
+        </section>
+      )}
       <MapView shops={list} />
-      <div className="shop-grid ward-grid">
-        {list.map((shop) => (
-          <ShopCard key={shop.id} shop={shop} />
-        ))}
-      </div>
+      {list.length > verified && (
+        <section>
+          <h2>提供状況を確認中の候補店</h2>
+          <p>ランチ営業があっても、4種チーズのピザが選べるとは限りません。注文できる時間帯を来店前にご確認ください。</p>
+          <div className="shop-grid ward-grid">
+            {list.slice(verified).map((shop) => <ShopCard key={shop.id} shop={shop} />)}
+          </div>
+        </section>
+      )}
       {relatedGuides.length > 0 && (
         <section className="related-links" aria-labelledby="ward-guide-links">
           <h2 id="ward-guide-links">目的・駅から探す</h2>

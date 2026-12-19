@@ -3,6 +3,15 @@ import test from "node:test";
 import { guides, getShopsForGuide } from "@/data/guides";
 import { shops } from "@/data/shops";
 import { wards } from "@/data/wards";
+import { getShopsByWard } from "@/lib/shops";
+
+test("北区は公式メニューと確認日がある店舗を候補より先に掲載する", () => {
+  const list = getShopsByWard("kita");
+  assert.equal(list[0].verificationStatus, "verified_official");
+  assert.match(list[0].verificationSourceUrl ?? "", /di\.pdf/);
+  assert.ok(list[0].lastVerifiedAt);
+  assert.ok(list[0].description.includes("ハチミツ"));
+});
 
 test("all shops have valid wards and matching addresses", () => {
   const wardMap = new Map<string, string>(wards.map((w) => [w.slug, w.name]));

@@ -53,6 +53,12 @@ export function ShopCard({ shop }: { shop: Shop }) {
         <HoneyBadge status={shop.honeyStatus} />
       </div>
       <p>{shop.description}</p>
+      {shop.verificationStatus === "verified_official" && shop.verificationSourceUrl && (
+        <p className="access">
+          <a className="text-link" href={shop.verificationSourceUrl}>{shop.verificationSourceLabel}</a>
+          {shop.lastVerifiedAt && ` · ${shop.lastVerifiedAt} 確認`}
+        </p>
+      )}
       <div className="card-links">
         <Link
           className="text-link"
